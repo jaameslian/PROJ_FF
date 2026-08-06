@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foot Finesse</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+        :root {
+            --primary-title-font: "Jost", san-serif;
+            --primary-text-font: "Nunito", san-serif;
+            --lighter-color: rgb(242, 250, 255);
+            --darker-color: rgb(127, 206, 255);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: var(--primary-text-font);
+        }
+
+        body {
+            display: flex;
+            width: auto;
+            flex-direction: column;
+            /* background-color: rgb(242, 250, 255); */
+        }
+
+        br {
+            line-height: 0px;
+        }
+
+        .nav {
+            display: flex;
+            width: auto;
+            flex-direction: row;
+            height: 5rem;
+            align-items: center;
+            padding-left: 2rem;
+            padding-right: 2rem;
+            box-shadow: 0rem 0rem 10px 0px #000;
+            position: sticky;
+        }
+
+        .title {
+            font-family: var(--primary-title-font);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .section {
+            display: flex;
+            justify-content: center;
+            margin: 2rem;
+        }
+
+        .contact-us {
+            display: flex;
+            flex-direction: row;
+            width: auto;
+            /* margin: 2rem; */
+            height: 17rem;
+            gap: 2rem;
+        }
+
+        .contact-us>* {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-us>*>* {
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .address>* {
+            display: flex;
+            justify-content: center;
+        }
+
+        .map {
+            width: auto;
+            height: auto;
+        }
+
+        .hours {
+            display: flex;
+            justify-content: center;
+        }
+
+        .hours>* {
+            width: auto;
+        }
+        
+        .notice {
+            display: flex;
+            position: absolute;
+            top: 85%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            justify-content: center;
+            width: 60%;
+            box-shadow: 0px 0px .25rem .25rem #000;
+            border-radius: 5rem;
+            padding: .5rem;
+            background-color: white;
+            flex-direction: column;
+        }
+
+        .notice > * {
+            align-self: center;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: center;
+            padding: 2rem;
+            font-family: var(--primary-title-font);
+            font-size: 2rem;
+        }
+
+        .gallery {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .gallery-container {
+            width: 80%;
+            height: 90%;
+            display: flex;
+            overflow-y: scroll;
+            gap: 1rem;
+            scrollbar-width: 0px;
+        }
+
+        .gallery-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .gallery > .scrolltext {
+            display: flex;
+            width: 90%;
+            height: 10%;
+            justify-content: center;
+        }
+
+        @media screen and (max-width: 768px) {
+            .contact-us {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .contact-us > * {
+                width: auto;
+            }
+
+            .map {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- <div class="notice">
+        <p>Notice: Recently, there has been a change in ownership July 1st 2025.</p>
+        <br>
+        <p>Majority of the masseuses are still here. We hope to see you soon!</p>
+    </div> -->
+
+    <div class="nav">
+        <p class="title">Foot Finesse</p>
+    </div>
+
+    <div class="section-title">
+        Gallery
+    </div>
+    <div class="gallery section"> 
+        <div class="gallery-container">
+            <img src="./imgs/placeholder.jpg">
+            <img src="./imgs/placeholder.jpg">
+            <img src="./imgs/placeholder.jpg">
+            <img src="./imgs/placeholder.jpg">
+            <img src="./imgs/placeholder.jpg">
+        </div>
+        <p class="scrolltext">Scroll for more!</p>
+    </div>
+
+    <div class="section-title">
+        Contact Us
+    </div>
+    <div class="contact-us section">
+        <div class="location">
+            <div class="address">
+                <p>188 E Golf Rd.</p>
+                <p>Schaumburg, Illinois, 60173</p>
+            </div>
+
+            <iframe class="map"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5925.28250439122!2d-88.07719438829191!3d42.050872571103305!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x880faf4381c2d7c9%3A0xa7d8bf9743ff4160!2sFoot%20Finesse!5e0!3m2!1sen!2sus!4v1783195900554!5m2!1sen!2sus"
+                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <div class="hours-and-numbers">
+            <div class="number">
+                <p>Text or call at +1 (847) 519 - 2188</p>
+                <p>Email placeholder</p>
+            </div>
+
+            <div class="hours">
+                <p>Monday - Thursday</p>
+                <br>
+                <p>10:00 AM - 9:00 PM</p>
+                <br>
+                </p>Friday - Sunday</p>
+                <br>
+                <p>10:00 AM - 10:00 PM</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

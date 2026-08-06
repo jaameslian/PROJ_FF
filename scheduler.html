@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        /* @import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap'); */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900&display=swap');
+
+        * {
+            font-family: "Noto Sans SC", Arial, Helvetica, sans-serif;
+            /* font-family: "ZCOOL KuaiLe", sans-serif, Arial, Helvetica; */
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            width: auto;
+            align-items: center;
+            height: auto;
+            margin: 2rem;
+            gap: 2rem;
+        }
+
+        .controls {
+            display: flex;
+            width: 30vw;
+            height: 4vh;
+            gap: 2rem;
+        }
+
+        .controls> :nth-child(1) {
+            width: 70%;
+        }
+
+        .controls> :nth-child(2) {
+            width: 30%;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: row;
+            gap: 2rem;
+            width: 80%;
+            height: auto;
+            justify-content: space-evenly;
+            align-items: start;
+        }
+
+        .container>* {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .container>*>* {
+            display: flex;
+            width: auto;
+            height: 5rem;
+            align-items: center;
+            justify-content: center;
+            background-color: gray;
+        }
+
+        .title {
+            background-color: lightgreen;
+        }
+
+        .popup {
+            display: flex;
+            position: fixed;
+            width: 30%;
+            height: 70%;
+            align-self: center;
+            box-shadow: 0px 0px 2.5rem .5rem black;
+            z-index: 999;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            visibility: hidden;
+            flex-direction: column;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 2rem;
+            gap: 3%;
+            justify-content: space-around;
+        }
+
+        .inputset {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            height: auto;
+        }
+
+        .cell {
+            white-space: pre-line;
+            /* height: 2rem; */
+        }
+
+        .inputset> :nth-child(1) {
+            width: 30%;
+        }
+
+        .inputset> :nth-child(2) {
+            width: 70%;
+        }
+
+        #creationDiv>*:last-child {
+            justify-self: flex-end;
+        }
+
+        .inputset>button {
+            width: 50%;
+            height: 100%;
+        }
+
+        @media screen and (max-width: 768px) {
+            .popup {
+                width: 90%;
+            }
+
+            .controls {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <script>
+        /* data visualizer
+        var data = [
+            {
+                name: "person a",
+                logs: []
+            },
+            {
+                name: "person b",
+                logs: []
+            }
+        ]
+            */
+
+        // console.log("data", data)
+        // console.log("data size", data.length)
+
+
+        var data = [];
+        document.addEventListener("DOMContentLoaded", () => {
+            // addUser("another")
+
+            document.getElementById("addPerson").addEventListener("click", () => {
+                addUser(document.getElementById("username").value)
+            })
+
+            document.getElementById("")
+        })
+
+        function addUser(name) {
+            if (name === "" || !name) return;
+            if (!validateUniqueName(name)) return;
+            data.push({ name: name, logs: [] });
+            const containerElement = document.getElementById("container");
+
+            const userDiv = document.createElement("div")
+            userDiv.classList.add = name;
+            userDiv.id = name;
+
+            containerElement.appendChild(userDiv)
+            document.getElementById("username").value = ""
+
+            const label = document.createElement("div")
+            label.classList.add('title')
+            label.classList.add('cell')
+            label.innerText = name
+            userDiv.append(label)
+
+            label.addEventListener("click", () => {
+                console.log(label.innerText)
+                setupPopup("addCell", { user: label.innerText })
+            })
+        }
+
+        function setupPopup(type, data) {
+            var existingPopups = document.getElementsByClassName("popup");
+
+            for (const popup of existingPopups) {
+                popup.style.visibility = "hidden"
+                if (!popup.classList.contains("original")) {
+                    popup.remove();
+                }
+            }
+
+            if (type == "addCell") {
+                createPopup(data);
+            }
+        }
+
+        function createPopup(userData) {
+            var popup = document.createElement("div");
+            popup.classList.add("popup");
+            popup.style.visibility = "visible"
+            document.body.append(popup)
+            popup.append(document.createElement("p"))
+            popup.childNodes[0].innerText = "添加客人/管理员工"
+            // wait maybe js writing css code is a mistake
+            // WHY IS THIS SO CONFUSING -- seperator for logistics panel
+            var logistics = document.createElement("div");
+            logistics.style.width = "100%"
+            logistics.style.height = "20%"
+            // logistics.style.backgroundColor = "gray" testing boundaries, do not uncomment
+            logistics.style.display = "flex"
+            logistics.style.flexDirection = "column"
+            logistics.append(document.createElement("p"))
+            logistics.childNodes[0].innerText = "员工：" + userData.user
+            logistics.append(document.createElement("p"))
+            logistics.childNodes[1].innerText = "还有什么需要的数据的等下在加 暂时想不起来"
+            popup.append(logistics)
+            // okay one more down, hip hip horray (this is gonna kill me)
+            var creation = document.createElement("div")
+            creation.style.display = "flex"
+            creation.style.flexDirection = "column"
+            creation.style.height = "60%"
+            creation.style.width = "100%"
+            creation.id = "creationDiv"
+            popup.append(creation)
+            var startTime = document.createElement("div")
+            startTime.classList.toggle("inputset")
+            startTime.append(document.createElement("p"))
+            startTime.childNodes[0].innerText = "开始时间："
+            startTime.append(document.createElement("input"))
+            startTime.childNodes[1].type = "time"
+            startTime.childNodes[1].id = "startTime"
+            startTime.childNodes[1].setAttribute("min", "09:00")
+            startTime.childNodes[1].setAttribute("max", "22:00")
+            creation.append(startTime)
+            var timeDuration = document.createElement("div")
+            timeDuration.classList.toggle("inputset")
+            timeDuration.append(document.createElement("p"))
+            timeDuration.childNodes[0].innerText = "时长:"
+            timeDuration.append(document.createElement("input"))
+            timeDuration.childNodes[1].type = "number"
+            timeDuration.childNodes[1].id = "duration"
+            creation.append(timeDuration)
+            var timeCalculated = document.createElement("div")
+            timeCalculated.classList.toggle("inputset")
+            timeCalculated.append(document.createElement("p"))
+            timeCalculated.childNodes[0].innerText = "结束时间(自动):"
+            timeCalculated.append(document.createElement("p"))
+            timeCalculated.childNodes[1].innerText = "正等待数据。。。"
+            timeCalculated.id = "time-calc"
+            creation.append(timeCalculated)
+            var controlSet = document.createElement("div")
+            controlSet.classList.toggle("inputset")
+            controlSet.style.height = "20%"
+            controlSet.style.width = "100%"
+            controlSet.style.marginTop = "auto"
+            controlSet.style.gap = "2%"
+            creation.append(controlSet) // sighhhhhhh sunk cost fallacy in full display here
+            var addButton = document.createElement("button")
+            addButton.id = "addButton"
+            addButton.style.backgroundColor = "lightgreen"
+            addButton.style.width = "50%"
+            addButton.innerText = "添加"
+            controlSet.append(addButton)
+            var deleteButton = document.createElement("button")
+            deleteButton.id = "deleteButton"
+            deleteButton.innerText = "删除员工"
+            deleteButton.style.backgroundColor = "red"
+            deleteButton.style.width = "22%"
+            controlSet.append(deleteButton)
+            var closeButton = document.createElement("button")
+            closeButton.id = "closeButton"
+            closeButton.innerText = "X"
+            closeButton.style.backgroundColor = "gray"
+            closeButton.style.width = "22%"
+            controlSet.append(closeButton)
+
+            var finalDate;
+
+            document.getElementById("startTime").addEventListener("blur", () => {
+                calculateTime(finalDate)
+            })
+
+            document.getElementById("duration").addEventListener("blur", () => {
+                calculateTime(finalDate)
+            })
+
+            document.getElementById("closeButton").addEventListener("click", () => {
+                popup.remove()
+            })
+
+            document.getElementById("deleteButton").addEventListener("click", () => {
+                for (var i = 0; i < data.length; i++) {
+                    if (data[i].name == userData.user) {
+                        document.getElementById("container").childNodes[i].remove()
+                        data.splice(i, 1)
+                        popup.remove()
+                    }
+                }
+            })
+
+            document.getElementById("addButton").addEventListener("click", () => {
+                addCell({
+                    user: userData.user,
+                    startTime: calculateTime(finalDate)[0],
+                    endTime: calculateTime(finalDate)[1],
+                    duration: parseInt(calculateTime(finalDate)[2])
+                })
+
+                popup.remove()
+            })
+        }
+
+        function addCell(cellData) {
+            console.log(cellData)
+            /**
+             * 
+             * Cell Data: user, startTIme, endTime & duration
+             * 
+             **/
+
+            var currentData
+
+            for (var i = 0; i < data.length; i++) {
+                if (data[i].name == cellData.user) {
+                    currentData = data[i]
+                }
+            }
+
+            if (!currentData) return;
+
+            if (currentData.logs.length == 0) {
+                currentData.logs.push({startTime: cellData.startTime, endTime: cellData.endTime, duration: cellData.duration})
+                var cell = document.createElement("div")
+                cell.classList.add("cell")
+                cell.innerText = getFormattedTime(cellData.startTime) + "\n" + getFormattedTime(cellData.endTime)
+                document.getElementById(cellData.user).append(cell)
+                return
+            }
+
+            console.log(currentData.logs)
+            var indexNextAvailable = 0;
+            for (var i = 0; i < currentData.logs.length; i++) {
+                if (currentData.logs[i].startTime > cellData.startTime) {
+                    break
+                } else {
+                    indexNextAvailable++;
+                }
+            }
+
+
+            currentData.logs.splice(indexNextAvailable, 0, {startTime: cellData.startTime, endTime: cellData.endTime, duration: cellData.duration})
+            var cell = document.createElement("div")
+            cell.classList.add("cell")
+            cell.innerText = getFormattedTime(cellData.startTime) + "\n" + getFormattedTime(cellData.endTime)
+            document.getElementById(cellData.user).insertBefore(cell, document.getElementById(cellData.user).children[indexNextAvailable + 1] || null)
+            return
+
+            console.log(data)
+        }
+
+        // helper functions
+
+        function calculateTime(finalDate) {
+            const timeArray = document.getElementById("startTime").value.split(":")
+            if (isNaN(document.getElementById("duration").value)) return;
+            if (document.getElementById("duration").value === "") return;
+
+            if (timeArray.length < 2) return;
+
+            finalDate = new Date();
+            finalDate.setHours(parseInt(timeArray[0]));
+            finalDate.setMinutes(parseInt(timeArray[1]));
+
+            console.log(finalDate);
+
+            console.log(finalDate.getTime());
+
+            if (finalDate == null) return;
+
+            var addOnMinutes = (1000 * 60 * parseInt(document.getElementById("duration").value))
+            var calculatedDate = new Date(finalDate.getTime() + addOnMinutes)
+
+            var timeCalculated = document.getElementById("time-calc")
+            timeCalculated.childNodes[1].innerText = calculatedDate.toLocaleTimeString().split(":")[0] + ":" + calculatedDate.toLocaleTimeString().split(":")[1] + " " + calculatedDate.toLocaleTimeString().split(" ")[1];
+            return [finalDate.getTime(), calculatedDate.getTime(), document.getElementById("duration").value];
+        }
+
+        function validateUniqueName(name) {
+            for (var i = 0; i < data.length; i++) {
+                console.log(data[i].name === name, data)
+                if (data[i].name === name) {
+                    console.log("user already exist");
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        function getFormattedTime(date) {
+            var dateObject = new Date(date)
+
+            return dateObject.toLocaleTimeString().split(":")[0] + ":" + dateObject.toLocaleTimeString().split(":")[1] + " " + dateObject.toLocaleTimeString().split(" ")[1];
+        }
+
+        // database
+        async function startDB() { // doc reference: https://w3c.github.io/IndexedDB/
+            let db;
+            const request = indexedDB.open("database");
+            // const
+
+        }
+
+        window.runTest = function () {
+            console.log("running test")
+            addUser("yvonne")
+            addUser("danny")
+            addUser("lisa")
+            addUser("大哥")
+            setupPopup("addCell", { user: "yvonne" });
+            console.log(data)
+        }
+    </script>
+
+    <div class="controls">
+        <input type="text" id="username" autocomplete="off">
+        <button id="addPerson">
+            添加
+        </button>
+    </div>
+
+    <div id="container" class="container"></div>
+
+    <div class="popup original">
+    </div>
+</body>
+
+</html>
